@@ -1,0 +1,201 @@
+From 09b986f0f36683c65792ca626c733a85b620f4df Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 17 Nov 2026 14:47:48 +0000
+Subject: [PATCH 1/2] Adatta CleanFrame al TU7170: loghi DAZN e RaiPlay, niente
+ Art Mode
+
+- Aggiunge i loghi DAZN (Simple Icons, CC0) e RaiPlay (Custom Brand Icons, MIT)
+  riconosciuti dal nome dell'app installata.
+- Rimuove il pulsante Art Mode dalla Home (il TU7170 non ha l'Art Mode).
+- Aggiorna metriche icone e controlli.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MTZNcBKAnNfEdTUS6nvxE3
+---
+ app/assets/icons/ADDITIONAL-SOURCES.json | 12 ++++++++++++
+ app/assets/icons/dazn.svg                |  1 +
+ app/assets/icons/metrics.js              |  2 +-
+ app/assets/icons/raiplay.svg             |  1 +
+ app/device.js                            |  8 +++++++-
+ app/main.js                              |  5 +++--
+ scripts/check-browser.mjs                | 12 +++++-------
+ scripts/check.py                         |  2 +-
+ scripts/test-device.mjs                  | 14 ++++++++++++++
+ 9 files changed, 45 insertions(+), 12 deletions(-)
+ create mode 100644 app/assets/icons/dazn.svg
+ create mode 100644 app/assets/icons/raiplay.svg
+
+diff --git a/app/assets/icons/ADDITIONAL-SOURCES.json b/app/assets/icons/ADDITIONAL-SOURCES.json
+index 815d8a4..add7661 100644
+--- a/app/assets/icons/ADDITIONAL-SOURCES.json
++++ b/app/assets/icons/ADDITIONAL-SOURCES.json
+@@ -16,5 +16,17 @@
+     "source": "https://github.com/simple-icons/simple-icons/blob/develop/icons/tubi.svg",
+     "licence": "CC0-1.0",
+     "note": "Shape unchanged; white fill for launcher."
++  },
++  {
++    "icon": "dazn",
++    "source": "https://github.com/simple-icons/simple-icons/blob/17cd4ee07612198a1d8777a060d4100423762a8b/icons/dazn.svg",
++    "licence": "CC0-1.0",
++    "note": "Shape unchanged; white fill for launcher."
++  },
++  {
++    "icon": "raiplay",
++    "source": "https://github.com/elax46/custom-brand-icons/blob/341ba4e2d5245e3b1c4ec5aa10e4af33a040c747/icon-svg/rai-play.svg",
++    "licence": "MIT",
++    "note": "Shape unchanged; original #44739e fill replaced with white for launcher."
+   }
+ ]
+diff --git a/app/assets/icons/dazn.svg b/app/assets/icons/dazn.svg
+new file mode 100644
+index 0000000..6875e18
+--- /dev/null
++++ b/app/assets/icons/dazn.svg
+@@ -0,0 +1 @@
++<svg fill="white" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>DAZN</title><path d="M14.774 8.291l.772-2.596.79 2.596zm3.848 2.268l-2.025-6.128c-.045-.135-.097-.224-.154-.266-.059-.041-.152-.063-.28-.063h-1.12a.485.485 0 0 0-.284.068c-.06.045-.11.132-.149.261l-2.045 6.128c-.025.032-.038.096-.038.192 0 .149.09.223.27.223h.84c.076 0 .139-.003.187-.01a.207.207 0 0 0 .116-.048.326.326 0 0 0 .077-.116c.022-.051.046-.119.072-.202l.318-1.071h2.306l.327 1.051c.026.09.051.16.077.213a.395.395 0 0 0 .087.12c.031.028.07.047.114.053h.002c.045.006.103.01.173.01h.897c.18 0 .27-.074.27-.223a.59.59 0 0 0-.005-.09.878.878 0 0 0-.036-.108l.003.006zm-.994 2.467h-.646c-.168 0-.279.024-.333.072-.055.049-.082.147-.082.295v3.638l-1.91-3.647c-.076-.155-.152-.253-.226-.295-.074-.041-.204-.063-.39-.063h-.599c-.167 0-.278.025-.332.073-.055.048-.082.147-.082.294v6.138c0 .148.025.246.077.294.052.048.16.072.328.072h.656c.167 0 .278-.024.332-.072.055-.048.082-.146.082-.294v-3.648l1.91 3.657c.077.155.152.253.227.295.073.042.204.062.39.062h.598c.167 0 .278-.024.333-.072.054-.048.082-.146.082-.294v-6.138c0-.148-.028-.246-.082-.294-.055-.048-.166-.073-.333-.073zm3.203-.581l1.665 1.665v8.385H1.505V14.11l1.663-1.664a.63.63 0 0 0 0-.89L1.504 9.891V1.505h20.991v8.384l-1.665 1.666a.63.63 0 0 0 0 .89zM24 0H0v10.613L1.387 12 0 13.387V24h24V13.387L22.613 12 24 10.613zM10.67 18.469H7.96l2.855-4.014a.67.67 0 0 0 .087-.155.425.425 0 0 0 .019-.135v-.772c0-.148-.028-.246-.082-.294-.055-.048-.166-.073-.334-.073H6.382c-.149 0-.245.028-.29.082-.045.055-.068.169-.068.343v.58c0 .172.023.287.068.341.045.055.141.083.29.083h2.545L6.11 18.469a.438.438 0 0 0-.107.27v.792c0 .148.027.245.082.294.055.048.167.072.334.072h4.25c.148 0 .245-.027.29-.081.045-.055.068-.17.068-.344v-.579c0-.173-.023-.287-.068-.342-.045-.055-.142-.082-.29-.082zM9.408 8.233c0 .264-.017.484-.052.661-.036.177-.093.32-.174.43a.648.648 0 0 1-.318.231 1.523 1.523 0 0 1-.487.068h-.79v-4.17h.79c.366 0 .63.11.79.324.16.215.241.571.241 1.067v1.389zm1.38-2.789c-.225-.457-.533-.795-.921-1.013-.39-.219-.88-.328-1.47-.328H6.418c-.167 0-.278.024-.333.072-.054.049-.082.147-.082.294v6.138c0 .148.028.246.082.295.055.048.166.072.333.072h2.218c1.048 0 1.765-.447 2.15-1.342.09-.205.153-.413.188-.622a4.91 4.91 0 0 0 .054-.796V6.911c0-.367-.018-.656-.054-.868a2.2 2.2 0 0 0-.193-.612l.006.013z"/></svg>
+\ No newline at end of file
+diff --git a/app/assets/icons/metrics.js b/app/assets/icons/metrics.js
+index 4c93691..28d549b 100644
+--- a/app/assets/icons/metrics.js
++++ b/app/assets/icons/metrics.js
+@@ -1,2 +1,2 @@
+ /* Visible SVG ink measured at build time. */
+-window.FrameIconMetrics = {"abciview":{"n":240,"x":20,"y":45,"w":200,"h":150,"fill":0.7461133333333302},"applemusic":{"n":240,"x":25,"y":3,"w":182,"h":232,"fill":0.37128925840893395},"appletv":{"n":240,"x":0,"y":61,"w":240,"h":118,"fill":0.4205099977844237},"apps":{"n":240,"x":22,"y":22,"w":196,"h":196,"fill":0.4230014454761501},"art":{"n":240,"x":22,"y":22,"w":196,"h":196,"fill":0.4207371724199869},"disneyplus":{"n":240,"x":20,"y":28,"w":200,"h":184,"fill":0.26397303921568593},"hbomax":{"n":240,"x":0,"y":87,"w":240,"h":66,"fill":0.6134454842543072},"home":{"n":240,"x":22,"y":22,"w":196,"h":196,"fill":0.3167231178185559},"netflix":{"n":240,"x":54,"y":0,"w":132,"h":240,"fill":0.8215344622697586},"primevideo":{"n":240,"x":4,"y":91,"w":230,"h":55,"fill":0.2938401922033634},"sbs":{"n":240,"x":41,"y":0,"w":158,"h":240,"fill":0.4446042235459586},"settings":{"n":240,"x":12,"y":22,"w":216,"h":196,"fill":0.33975479080521065},"spotify":{"n":240,"x":0,"y":0,"w":240,"h":240,"fill":0.6418556644880171},"stremio":{"n":240,"x":0,"y":0,"w":240,"h":240,"fill":0.4901008306100203},"tubi":{"n":240,"x":0,"y":85,"w":240,"h":70,"fill":0.6370606909430396},"youtube":{"n":240,"x":0,"y":35,"w":240,"h":170,"fill":0.8811455209534805}};
++window.FrameIconMetrics = {"abciview":{"n":240,"x":20,"y":45,"w":200,"h":150,"fill":0.7461133333333302},"applemusic":{"n":240,"x":25,"y":3,"w":182,"h":232,"fill":0.37128925840893395},"appletv":{"n":240,"x":0,"y":61,"w":240,"h":118,"fill":0.4205099977844237},"apps":{"n":240,"x":22,"y":22,"w":196,"h":196,"fill":0.4230014454761501},"art":{"n":240,"x":22,"y":22,"w":196,"h":196,"fill":0.4207371724199869},"dazn":{"n":240,"x":0,"y":0,"w":240,"h":240,"fill":0.4065769335511975},"disneyplus":{"n":240,"x":20,"y":28,"w":200,"h":184,"fill":0.26397303921568593},"hbomax":{"n":240,"x":0,"y":87,"w":240,"h":66,"fill":0.6134454842543072},"home":{"n":240,"x":22,"y":22,"w":196,"h":196,"fill":0.3167231178185559},"netflix":{"n":240,"x":54,"y":0,"w":132,"h":240,"fill":0.8215344622697586},"primevideo":{"n":240,"x":4,"y":91,"w":230,"h":55,"fill":0.2938401922033634},"raiplay":{"n":240,"x":20,"y":77,"w":200,"h":86,"fill":0.4589831281349766},"sbs":{"n":240,"x":41,"y":0,"w":158,"h":240,"fill":0.4446042235459586},"settings":{"n":240,"x":12,"y":22,"w":216,"h":196,"fill":0.33975479080521065},"spotify":{"n":240,"x":0,"y":0,"w":240,"h":240,"fill":0.6418556644880171},"stremio":{"n":240,"x":0,"y":0,"w":240,"h":240,"fill":0.4901008306100203},"tubi":{"n":240,"x":0,"y":85,"w":240,"h":70,"fill":0.6370606909430396},"youtube":{"n":240,"x":0,"y":35,"w":240,"h":170,"fill":0.8811455209534805}};
+diff --git a/app/assets/icons/raiplay.svg b/app/assets/icons/raiplay.svg
+new file mode 100644
+index 0000000..512241a
+--- /dev/null
++++ b/app/assets/icons/raiplay.svg
+@@ -0,0 +1 @@
++<svg fill="white" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>RaiPlay</title><path d="M18.045 11.422a.93.93 0 0 0-.8-.364 1.27 1.27 0 0 0-1.28 1.346 1.27 1.27 0 0 0 1.28 1.347.9.9 0 0 0 .764-.325v.29h1.035v-.69h-.284v-1.244h.284V11.1h-1Zm-.662 1.636a.654.654 0 1 1 .627-.654.62.62 0 0 1-.627.654m-2.946-2.04h.316v2.008h-.325v.69h1.391v-.69h-.329v-2.692h-1.053Zm-.657-.498a1.4 1.4 0 0 0-.858-.186h-1.453v.693h.331v1.986h-.329v.7h1.469v-.693h-.311v-.39h.235a1.37 1.37 0 0 0 1-.273 1.15 1.15 0 0 0 .377-.884 1.1 1.1 0 0 0-.461-.953m-.991 1.373h-.151v-.8h.217c.365 0 .542.106.542.391.003.303-.197.41-.608.41m-5.826 1.16a.487.487 0 0 0 .52-.51.52.52 0 0 0-1.04 0 .49.49 0 0 0 .52.51m-2.43-1.63c0-.365-.32-.418-.605-.418h-.084v.831h.084c.285 0 .605-.054.605-.414M2 16.261h8.523V7.739H2Zm7.527-2.58h-.8v-2.272h.8Zm-.4-3.596a.453.453 0 1 1-.453.453.46.46 0 0 1 .453-.453m-2.373 1.248a.93.93 0 0 1 .7.3v-.222h.8v2.27h-.8v-.255h-.006a.79.79 0 0 1-.685.33 1.213 1.213 0 0 1-.009-2.423m-3.776-.99h1.3c.658 0 1.16.315 1.16 1.026a.9.9 0 0 1-.733.942l1.045 1.37H4.671l-.818-1.28h-.009v1.28h-.866Zm18.036 1.444-.343 1.022-.333-1.022h.205v-.685h-1.209v.685h.227l.728 1.942-.049.124h-.244v.69h1.218v-.69h-.232l.791-2.066H22v-.685h-1.191v.685Z"/></svg>
+\ No newline at end of file
+diff --git a/app/device.js b/app/device.js
+index 8dd2a92..ac1472f 100644
+--- a/app/device.js
++++ b/app/device.js
+@@ -17,6 +17,12 @@
+     '3KA0pm7a7V.TubiTV', 'rJeHak5zRg.Spotify', 'icp4AvUPiA.7plus'];
+   var CONSUMER_SYSTEM = ['org.tizen.browser', 'com.microsoft.copilot'];
+   var EXTRA_BRANDS = {'rJeHak5zRg.Spotify': 'spotify', '5b8c3eb16b.BeamCTVDev': 'hbomax', 'cj37Ni3qXM.HBONow': 'hbomax', '3KA0pm7a7V.TubiTV': 'tubi'};
++  /* Brands recognised by installed app name when the regional app ID is not known in advance. */
++  var NAME_BRANDS = [[/^dazn\b/i, 'dazn'], [/^rai\s?play\b/i, 'raiplay']];
++  function nameBrand(name) {
++    for (var i = 0; i < NAME_BRANDS.length; i++) if (NAME_BRANDS[i][0].test(name || '')) return NAME_BRANDS[i][1];
++    return '';
++  }
+   var INTERNAL = ['adplatform.ADPlayer', 'WykOS4t4F0.cmsWebApp', '25emanual3.emanual',
+     'd0m1lV1nt2.emanual', '2022ePop01.SmartTV',
+     'ZODRT12q2l.WebAccountExtension', 'ByJlgt0XeD.CastSettingsApp', 'tv6pbVMQFF.PrivacyChoices'];
+@@ -132,7 +138,7 @@
+           if (!primary && /(?:service|worker|preview|promotion|plugin|launcher|test|sdk|^ep[ -]|factory|daemon)/i.test(a.name + ' ' + a.id)) return;
+           if (/-dummy$/.test(a.id) || a.id === 'com.samsung.tv.cobalt-yt') return;
+           seen[a.id] = true;
+-          result.push({ appId: a.id, name: a.name, brand: known[a.id] || EXTRA_BRANDS[a.id] || '', icon: a.iconPath || '', rank: primary ? Object.keys(IDS).indexOf(known[a.id]) : (stream ? 20 : 30) });
++          result.push({ appId: a.id, name: a.name, brand: known[a.id] || EXTRA_BRANDS[a.id] || nameBrand(a.name), icon: a.iconPath || '', rank: primary ? Object.keys(IDS).indexOf(known[a.id]) : (stream ? 20 : 30) });
+         });
+         result.sort(function (a, b) { return a.rank - b.rank || a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+         finish(null, result);
+diff --git a/app/main.js b/app/main.js
+index 6496d7f..7a481ac 100644
+--- a/app/main.js
++++ b/app/main.js
+@@ -24,6 +24,7 @@
+     { id: 'sbs', name: 'SBS On Demand', mark: true, appId: 'OyE7OuxlUi.SBSOnDemand' },
+     { id: 'applemusic', name: 'Apple Music', mark: true, appId: 'org.tizen.apple.apple-music' }
+   ];
++  var EXTRA_MARKS = ['hbomax', 'spotify', 'tubi', 'dazn', 'raiplay'];
+   var PRIMARY = PRIMARY_APPS.map(function (a) { return a.id; }), APPS = PRIMARY_APPS.slice(), ALPHA = [];
+   var WALLS = window.CleanFrameWallpapers || [{ id: 'misty', name: 'Misty coast', tone: 'light', ut: { tr: 'mist', br: 'mist' }, frostVeil: .20 }];
+   var ADAPTIVE_INK = window.CleanFrameAdaptiveInk || {};
+@@ -331,7 +332,7 @@
+     var legacyList = s.theme === 'list', h = [], recent = [], records = Array.isArray(s.appRecords) ? s.appRecords : [];
+     records.slice(0, 256).forEach(function (a) {
+       if (!a || !safeId(a.id) || !safeId(a.appId) || typeof a.name !== 'string' || !a.name.trim() || app(a.id)) return;
+-      APPS.push({ id: a.id, appId: a.appId, name: a.name.slice(0, 160), brand: ['hbomax', 'spotify', 'tubi'].indexOf(a.brand) >= 0 ? a.brand : '', mark: ['hbomax', 'spotify', 'tubi'].indexOf(a.brand) >= 0, icon: safeIcon(a.icon) });
++      APPS.push({ id: a.id, appId: a.appId, name: a.name.slice(0, 160), brand: EXTRA_MARKS.indexOf(a.brand) >= 0 ? a.brand : '', mark: EXTRA_MARKS.indexOf(a.brand) >= 0, icon: safeIcon(a.icon) });
+     });
+     (Array.isArray(s.home) ? s.home : Array.isArray(s.dock) ? s.dock : []).forEach(function (id) {
+       if (!safeId(id) || h.indexOf(id) >= 0 || h.length >= CAP) return;
+@@ -491,7 +492,7 @@
+   }
+ 
+   /* ---------- Navigation targets ---------- */
+-  function utils() { return ['art', 'apps', 'settings']; }
++  function utils() { return ['apps', 'settings']; }
+   /* prev/next run along the apps; out goes to the controls, inn comes back (or to a per-app action). */
+   function axes() {
+     var v = S.c.layout === 'list';
+diff --git a/scripts/check-browser.mjs b/scripts/check-browser.mjs
+index a4033c3..89340d4 100644
+--- a/scripts/check-browser.mjs
++++ b/scripts/check-browser.mjs
+@@ -361,7 +361,7 @@ try {
+           });
+         }, { layout, controls });
+         check(layout + '/' + controls + ' uses spacing between visible children at ' + width,
+-          spacing.length === 3 && spacing.every(s => s.children === (controls === 'both' ? 2 : 1) && Math.abs(s.extraWidth - s.gap) < .5), spacing);
++          spacing.length === 2 && spacing.every(s => s.children === (controls === 'both' ? 2 : 1) && Math.abs(s.extraWidth - s.gap) < .5), spacing);
+         const focused = [];
+         for (let i = 0; i < 3; i++) {
+           if (i) await nav(layout === 'dock' ? 'right' : 'down');
+@@ -465,14 +465,12 @@ try {
+     await scene('home'); await act('home.app.netflix'); await current.waitForFunction(() => __tv.calls.length === 2);
+     check('Primary app keeps verified target', (await current.evaluate(() => __tv.calls.at(-1))).id === IDS[1]);
+     await current.evaluate(() => window.dispatchEvent(new Event('focus')));
+-    await act('util.art'); await current.waitForFunction(() => __tv.calls.length === 3);
+-    const art = await current.evaluate(() => __tv.calls.at(-1));
+-    check('Art Mode uses app-control with fullscreen request', art.method === 'launchAppControl' && art.id === 'org.tizen.art-app' && art.control.data.some(d => d.key === 'mode' && d.value[0] === 'fullscreen'), art);
+-    await current.evaluate(() => window.dispatchEvent(new Event('focus'))); await group('samsung'); await act('samsung.home');
+-    await current.waitForFunction(() => __tv.calls.length === 4);
++    check('Art Mode control is not shown on this TV', (await current.locator('[data-action="util.art"]').count()) === 0);
++    await group('samsung'); await act('samsung.home');
++    await current.waitForFunction(() => __tv.calls.length === 3);
+     check('Samsung escape keeps CSFS target', (await current.evaluate(() => __tv.calls.at(-1))).id === 'com.samsung.tv.csfs');
+     await current.evaluate(() => window.dispatchEvent(new Event('focus'))); await group('samsung'); await act('samsung.settings');
+-    await current.waitForFunction(() => __tv.calls.length === 5);
++    await current.waitForFunction(() => __tv.calls.length === 4);
+     check('TV settings keeps installed target', (await current.evaluate(() => __tv.calls.at(-1))).id === 'com.samsung.tv.coba.setting');
+     await current.evaluate(() => { window.dispatchEvent(new Event('focus')); __tv.launchFailure = true; });
+     await scene('home'); await act('home.app.netflix'); await current.waitForFunction(() => ShoreQA.where().view === 'message');
+diff --git a/scripts/check.py b/scripts/check.py
+index 566986f..04fe143 100644
+--- a/scripts/check.py
++++ b/scripts/check.py
+@@ -44,6 +44,6 @@ for wall in walls:
+     for suffix in ['study-soft', 'field-blur', 'field-frost', 'field-clear']:
+         assert (app / ('assets/materials/' + wall_id + '-' + suffix + '.jpg')).is_file(), 'Missing registered material: ' + wall_id + '/' + suffix
+     assert (app / ('assets/wallpapers/' + wall_id + '-panel.jpg')).is_file(), 'Missing panel backdrop: ' + wall_id
+-for icon in ['stremio', 'netflix', 'disneyplus', 'youtube', 'appletv', 'primevideo', 'abciview', 'sbs', 'applemusic', 'art', 'apps', 'settings']:
++for icon in ['stremio', 'netflix', 'disneyplus', 'youtube', 'appletv', 'primevideo', 'abciview', 'sbs', 'applemusic', 'dazn', 'raiplay', 'art', 'apps', 'settings']:
+     assert (app / ('assets/icons/' + icon + '.svg')).is_file(), 'Missing icon: ' + icon
+ print('Widget identity, version and bundled resources are valid.')
+diff --git a/scripts/test-device.mjs b/scripts/test-device.mjs
+index 9c7ae45..ab1b4d8 100644
+--- a/scripts/test-device.mjs
++++ b/scripts/test-device.mjs
+@@ -76,6 +76,20 @@ test('regional streaming apps stay distinct and system helpers stay hidden', ()
+   assert.equal(apps.find(a => a.name === 'HBO Max').brand, 'hbomax');
+ });
+ 
++test('DAZN and RaiPlay get their marks by installed name', () => {
++  const h = harness();
++  let apps;
++  h.device.apps((error, value) => { assert.equal(error, null); apps = value; });
++  h.requests[0].ok([
++    { id: 'Dazn123456.DAZN', name: 'DAZN', show: true },
++    { id: 'RaiPlay123.RaiPlay', name: 'RaiPlay', show: true },
++    { id: 'Other12345.Daznfan', name: 'Daznfan', show: true }
++  ]);
++  assert.equal(apps.find(a => a.name === 'DAZN').brand, 'dazn');
++  assert.equal(apps.find(a => a.name === 'RaiPlay').brand, 'raiplay');
++  assert.equal(apps.find(a => a.name === 'Daznfan').brand, '');
++});
++
+ test('launch keeps its eight-second deadline independently of discovery', () => {
+   const h = harness(), results = [];
+   h.device.launchApp('Synthetic.App', error => results.push(error));
+-- 
+2.43.0
+

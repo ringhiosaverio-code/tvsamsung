@@ -29,7 +29,7 @@
     { id: 'raiplay', name: 'RaiPlay', mark: true, appId: '' }
   ];
   /* First-run Home for this TV. Saved choices always take precedence. */
-  var DEFAULT_HOME = ['dazn', 'netflix', 'disneyplus', 'youtube', 'hbomax', 'raiplay', 'primevideo'];
+  var DEFAULT_HOME = ['dazn', 'netflix', 'youtube', 'primevideo'];
   var EXTRA_MARKS = ['hbomax', 'spotify', 'tubi', 'dazn', 'raiplay'];
   var PRIMARY = PRIMARY_APPS.map(function (a) { return a.id; }), APPS = PRIMARY_APPS.slice(), ALPHA = [];
   var WALLS = window.CleanFrameWallpapers || [{ id: 'misty', name: 'Misty coast', tone: 'light', ut: { tr: 'mist', br: 'mist' }, frostVeil: .20 }];

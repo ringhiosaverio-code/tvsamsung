@@ -9,7 +9,7 @@ Base: commit upstream `845f332` (release 0.7.0). Modifiche nelle due patch di qu
 ### 1. Home iniziale
 Al primo avvio la Home mostra, in quest'ordine:
 
-DAZN · Netflix · Disney+ · YouTube · HBO Max · RaiPlay · Prime Video
+DAZN · Netflix · YouTube · Prime Video
 
 - `app/main.js`: nuova lista `DEFAULT_HOME`; DAZN, HBO Max e RaiPlay aggiunti alle app principali.
 - Le scelte salvate dall'utente hanno sempre la precedenza sulla lista predefinita.
